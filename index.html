@@ -1,296 +1,457 @@
 ```html
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMART POWER</title>
+
+<title>SMART POWER AI</title>
 
 <style>
+
 *{
-  box-sizing:border-box;
+box-sizing:border-box;
 }
 
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  height:100vh;
-  background:#020617;
-  color:white;
-  display:flex;
-  flex-direction:column;
+margin:0;
+font-family:Arial,sans-serif;
+height:100vh;
+background:#020617;
+color:white;
+display:flex;
+flex-direction:column;
 }
 
 header{
-  padding:18px;
-  text-align:center;
-  background:#0f172a;
-  border-bottom:1px solid #334155;
+padding:18px;
+text-align:center;
+background:#0f172a;
+border-bottom:1px solid #334155;
 }
 
 .logo{
-  font-size:25px;
-  font-weight:bold;
+font-size:25px;
+font-weight:bold;
 }
 
 .logo span{
-  color:#38bdf8;
+color:#38bdf8;
 }
 
-.online{
-  color:#22c55e;
-  font-size:12px;
-  margin-top:5px;
+.status{
+font-size:12px;
+color:#22c55e;
+margin-top:5px;
 }
 
 #chat{
-  flex:1;
-  overflow-y:auto;
-  padding:20px;
-}
-
-.welcome{
-  text-align:center;
-  margin-top:15vh;
-}
-
-.robot{
-  font-size:65px;
-}
-
-.welcome h1{
-  font-size:32px;
-  margin:10px;
-}
-
-.welcome p{
-  color:#94a3b8;
+flex:1;
+overflow-y:auto;
+padding:20px;
+max-width:900px;
+width:100%;
+margin:auto;
 }
 
 .message{
-  max-width:80%;
-  padding:14px 17px;
-  margin:12px 0;
-  border-radius:18px;
-  line-height:1.8;
-  white-space:pre-wrap;
+max-width:82%;
+padding:14px 17px;
+margin:12px 0;
+border-radius:18px;
+line-height:1.8;
+white-space:pre-wrap;
 }
 
 .user{
-  background:linear-gradient(135deg,#2563eb,#06b6d4);
-  margin-left:auto;
+background:linear-gradient(135deg,#2563eb,#06b6d4);
+margin-left:auto;
 }
 
 .ai{
-  background:#1e293b;
-  border:1px solid #334155;
-  margin-right:auto;
+background:#1e293b;
+border:1px solid #334155;
+margin-right:auto;
+}
+
+.welcome{
+text-align:center;
+margin-top:15vh;
+}
+
+.robot{
+font-size:65px;
+}
+
+.welcome h1{
+font-size:32px;
+}
+
+.welcome p{
+color:#94a3b8;
 }
 
 .bottom{
-  padding:12px;
-  background:#0f172a;
-  border-top:1px solid #334155;
+padding:12px;
+background:#0f172a;
+border-top:1px solid #334155;
 }
 
 .box{
-  max-width:850px;
-  margin:auto;
-  display:flex;
-  gap:8px;
+display:flex;
+gap:8px;
+max-width:900px;
+margin:auto;
 }
 
 #input{
-  flex:1;
-  padding:15px;
-  border-radius:14px;
-  border:1px solid #334155;
-  background:#1e293b;
-  color:white;
-  font-size:16px;
-  outline:none;
+flex:1;
+padding:15px;
+border-radius:14px;
+border:1px solid #334155;
+background:#1e293b;
+color:white;
+font-size:16px;
+outline:none;
 }
 
 #send{
-  width:58px;
-  border:0;
-  border-radius:14px;
-  background:linear-gradient(135deg,#2563eb,#06b6d4);
-  color:white;
-  font-size:22px;
-  cursor:pointer;
+width:60px;
+border:0;
+border-radius:14px;
+background:linear-gradient(135deg,#2563eb,#06b6d4);
+color:white;
+font-size:22px;
+cursor:pointer;
+}
+
+#send:disabled{
+background:#475569;
 }
 
 @media(max-width:600px){
-  .message{
-    max-width:90%;
-  }
 
-  .welcome h1{
-    font-size:27px;
-  }
+.message{
+max-width:90%;
 }
+
+.logo{
+font-size:21px;
+}
+
+}
+
 </style>
+
 </head>
 
 <body>
 
 <header>
-  <div class="logo">
-    ⚡ SMART <span>POWER</span> 🤖
-  </div>
 
-  <div class="online">
-    ● Online
-  </div>
+<div class="logo">
+⚡ SMART <span>POWER</span> 🤖
+</div>
+
+<div class="status" id="status">
+● AI ئامادەیە
+</div>
+
 </header>
+
 
 <div id="chat">
 
-  <div class="welcome" id="welcome">
-    <div class="robot">🤖</div>
+<div class="welcome" id="welcome">
 
-    <h1>SMART POWER</h1>
+<div class="robot">
+🤖
+</div>
 
-    <p>یارمەتیدەری زیرەکی تۆ</p>
-  </div>
+<h1>
+SMART POWER
+</h1>
+
+<p>
+AI ـی زیرەکی تۆ
+</p>
 
 </div>
+
+</div>
+
 
 <div class="bottom">
 
-  <div class="box">
+<div class="box">
 
-    <input
-      id="input"
-      type="text"
-      placeholder="پرسیارەکەت بنووسە..."
-      autocomplete="off"
-    >
+<input
+id="input"
+type="text"
+placeholder="پرسیارەکەت بنووسە..."
+autocomplete="off"
+>
 
-    <button id="send">➤</button>
-
-  </div>
+<button id="send">
+➤
+</button>
 
 </div>
 
-<script>
+</div>
 
-const input = document.getElementById("input");
-const send = document.getElementById("send");
-const chat = document.getElementById("chat");
 
+<script type="module">
+
+import {
+pipeline
+} from
+"https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+
+
+const input =
+document.getElementById("input");
+
+const send =
+document.getElementById("send");
+
+const chat =
+document.getElementById("chat");
+
+const status =
+document.getElementById("status");
+
+
+let generator = null;
+
+let loadingModel = false;
+
+
+/* زیادکردنی نامە */
 
 function addMessage(text,type){
 
-  const message = document.createElement("div");
+const div =
+document.createElement("div");
 
-  message.className = "message " + type;
+div.className =
+"message " + type;
 
-  message.textContent = text;
+div.textContent = text;
 
-  chat.appendChild(message);
+chat.appendChild(div);
 
-  chat.scrollTop = chat.scrollHeight;
-}
-
-
-function answer(question){
-
-  const q = question.toLowerCase();
-
-
-  if(
-    q.includes("سڵاو") ||
-    q.includes("hello") ||
-    q.includes("hi")
-  ){
-
-    return "سڵاو 👋\nبەخێربێیت بۆ SMART POWER ⚡🤖";
-
-  }
-
-
-  if(
-    q.includes("کێیت") ||
-    q.includes("ناوت چییە")
-  ){
-
-    return "من SMART POWER ـم 🤖\nیارمەتیدەرێکی زیرەکم.";
-
-  }
-
-
-  if(
-    q.includes("سلێمانی") ||
-    q.includes("شوێن") ||
-    q.includes("فرۆشگا")
-  ){
-
-    return "📍 بۆ دۆزینەوەی شوێنی ڕاستەقینە و فرۆشگاکان، دواتر Maps و Search زیاد دەکەین.\n\nئێستا SMART POWER تەنها وەڵامی سادە دەدات.";
-
-  }
-
-
-  return "پرسیارەکەت وەرگیرا 👍\n\nئەم وەشانە تەنها بۆ تاقیکردنەوەی چاتە. بۆ ئەوەی وەک AI ـی ڕاستەقینە وەڵام بدات، دواتر AI API زیاد دەکەین.";
+chat.scrollTop =
+chat.scrollHeight;
 
 }
 
 
-function sendMessage(){
+/* بارکردنی AI */
 
-  const text = input.value.trim();
+async function loadAI(){
 
-  if(!text){
-    return;
-  }
+if(generator || loadingModel){
+return;
+}
 
+loadingModel = true;
 
-  document.getElementById("welcome")?.remove();
+status.textContent =
+"● AI خەریکی ئامادەبوونە...";
 
+try{
 
-  addMessage(text,"user");
+generator =
+await pipeline(
+"text-generation",
+"Xenova/LaMini-GPT-124M"
+);
 
-  input.value = "";
-
-  send.disabled = true;
-
-
-  setTimeout(function(){
-
-    addMessage(
-      answer(text),
-      "ai"
-    );
-
-    send.disabled = false;
-
-    input.focus();
-
-  },400);
+status.textContent =
+"● AI ئامادەیە";
 
 }
 
+catch(error){
+
+console.error(error);
+
+status.textContent =
+"● هەڵە لە بارکردنی AI";
+
+addMessage(
+"❌ مۆدێلی AI بارنەکرا. تکایە پەڕەکە نوێ بکەرەوە.",
+"ai"
+);
+
+}
+
+loadingModel = false;
+
+}
+
+
+/* وەڵامدانەوە */
+
+async function askAI(){
+
+const question =
+input.value.trim();
+
+if(!question){
+return;
+}
+
+
+document
+.getElementById("welcome")
+?.remove();
+
+
+addMessage(
+question,
+"user"
+);
+
+
+input.value = "";
+
+send.disabled = true;
+
+send.textContent = "⏳";
+
+
+const loading =
+document.createElement("div");
+
+loading.className =
+"message ai";
+
+loading.id =
+"loading";
+
+loading.textContent =
+"🤖 AI خەریکی بیرکردنەوەیە...";
+
+chat.appendChild(loading);
+
+
+try{
+
+await loadAI();
+
+
+if(!generator){
+
+throw new Error(
+"AI ئامادە نییە"
+);
+
+}
+
+
+const result =
+await generator(
+
+"User: " +
+question +
+"\nAssistant:",
+
+{
+max_new_tokens:100,
+temperature:0.7,
+do_sample:true
+}
+
+);
+
+
+document
+.getElementById("loading")
+?.remove();
+
+
+let answer =
+result[0].generated_text;
+
+
+answer =
+answer.split(
+"Assistant:"
+).pop().trim();
+
+
+if(!answer){
+
+answer =
+"ببورە، نەتوانیم وەڵام بدەم.";
+
+}
+
+
+addMessage(
+answer,
+"ai"
+);
+
+
+}
+
+catch(error){
+
+console.error(error);
+
+document
+.getElementById("loading")
+?.remove();
+
+addMessage(
+"❌ AI ئێستا کار ناکات. پەڕەکە نوێ بکەرەوە و دووبارە تاقی بکەرەوە.",
+"ai"
+);
+
+}
+
+
+send.disabled = false;
+
+send.textContent = "➤";
+
+input.focus();
+
+}
+
+
+/* دوگمە */
 
 send.addEventListener(
-  "click",
-  sendMessage
+"click",
+askAI
 );
 
+
+/* Enter */
 
 input.addEventListener(
-  "keydown",
-  function(event){
+"keydown",
+function(event){
 
-    if(event.key === "Enter"){
-      sendMessage();
-    }
+if(event.key === "Enter"){
+askAI();
+}
 
-  }
-);
+});
+
+
+/* دەستپێکردن */
+
+loadAI();
 
 </script>
 
 </body>
+
 </html>
 ```
